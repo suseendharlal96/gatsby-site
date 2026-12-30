@@ -2,6 +2,16 @@ const path = require("path")
 
 const slugify = require("./src/util/slugify")
 
+exports.createSchemaCustomization = ({ actions }) => {
+  // Keep the photo fields available when the published entry has no assets.
+  actions.createTypes(`
+    type ContentfulAboutMe implements Node {
+      about: ContentfulAsset @link(from: "about___NODE")
+      homeImage: ContentfulAsset @link(from: "homeImage___NODE")
+    }
+  `)
+}
+
 // exports.onCreateWebpackConfig = ({ actions }) => {
 //   const { setWebpackConfig } = actions
 //   setWebpackConfig({
