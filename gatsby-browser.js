@@ -1,4 +1,11 @@
 import "./src/css/main.css"
+import { initializeTheme, themeStorageKey } from "./src/theme"
+
+export const onClientEntry = () => {
+  if (!document.documentElement.dataset.theme) {
+    initializeTheme(themeStorageKey)
+  }
+}
 // import "bootstrap/dist/css/bootstrap.min.css"
 // import "https:code.jquery.com/jquery-3.4.1min.js"
 // import 'bootstrap/dist/css/bootstrap.min.css';

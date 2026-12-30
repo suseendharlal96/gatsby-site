@@ -1,3 +1,13 @@
+import React from "react"
+import { initializeTheme, themeStorageKey } from "./src/theme"
+
+export const onRenderBody = ({ setHeadComponents }) => {
+  const script = `(${initializeTheme.toString()})(${JSON.stringify(themeStorageKey)});`
+  setHeadComponents([
+    <script key="initial-theme" dangerouslySetInnerHTML={{ __html: script }} />,
+  ])
+}
+
 // const React = require("react")
 
 // export const onRenderBody = ({ setHeadComponents }, pluginOptions) => {
