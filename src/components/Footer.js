@@ -5,10 +5,9 @@ const Footer = () => {
     <footer className="content-animate footer">
       <div>
         <SocialLinks styleClass="footer-links" />
-        <h4>Made with 💖 by Suseendhar Lal</h4>
       </div>
     </footer>
   )
 }
 
-export default Footer;
+export default Footer

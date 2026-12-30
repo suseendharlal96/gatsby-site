@@ -8,15 +8,19 @@ import Resume from "../assets/suseendhar_webDev.pdf"
 const Profile = () => {
   const data = useStaticQuery(graphql`
     query {
-      file(relativePath: { eq: "suseendharlal_id_photo.jpg" }) {
-        childImageSharp {
-          fluid(maxHeight: 400, maxWidth: 300) {
-            ...GatsbyImageSharpFluid
+      allContentfulAboutMe {
+        nodes {
+          homeImage {
+            description
+            fluid(maxHeight: 400, maxWidth: 300) {
+              ...GatsbyContentfulFluid
+            }
           }
         }
       }
     }
   `)
+  const image = data.allContentfulAboutMe.nodes[0]?.homeImage
 
   return (
     <header className="content-animate hero">
@@ -48,11 +52,14 @@ const Profile = () => {
             </a> */}
           </div>
         </article>
-        <Image
-          fluid={data.file.childImageSharp.fluid}
-          style={{ left: "95px" }}
-          className="hero-img"
-        />
+        {image?.fluid && (
+          <Image
+            fluid={image.fluid}
+            alt={image.description || ""}
+            style={{ left: "95px" }}
+            className="hero-img"
+          />
+        )}
         <button className="content-animate nav-btn">
           <div style={{ transform: "rotate(180deg)" }}>
             <span className="line-1"></span>
