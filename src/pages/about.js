@@ -8,13 +8,6 @@ import Image from "gatsby-image"
 const About = () => {
   const data = useStaticQuery(graphql`
     query {
-      file(relativePath: { eq: "projects-1.jpg" }) {
-        childImageSharp {
-          fluid(maxHeight: 650, maxWidth: 650) {
-            ...GatsbyImageSharpFluid
-          }
-        }
-      }
       aboutme: allContentfulAboutMe {
         nodes {
           aboutMe {
@@ -22,15 +15,20 @@ const About = () => {
               html
             }
           }
+          about {
+            description
+            fluid(maxWidth: 650, maxHeight: 650) {
+              ...GatsbyContentfulFluid
+            }
+          }
         }
       }
     }
   `)
-  const {
-    aboutMe: {
-      childMarkdownRemark: { html: aboutMe },
-    },
-  } = data && data.aboutme && data.aboutme.nodes[0]
+
+  const entry = data.aboutme.nodes[0]
+  const aboutMe = entry?.aboutMe?.childMarkdownRemark?.html
+  const image = entry?.about
   const stack = [
     { id: "1", title: "HTML" },
     { id: "2", title: "CSS" },
@@ -48,13 +46,16 @@ const About = () => {
       <SEO title="About Me" description="about suseendhar" />
       <section className="content-animate about-page">
         <div className="section-center about-center">
-          <Image
-            data-sal="slide-left"
-            data-sal-delay="500"
-            data-sal-easing="ease"
-            fluid={data.file.childImageSharp.fluid}
-            className="about-img"
-          />
+          {image?.fluid && (
+            <Image
+              data-sal="slide-left"
+              data-sal-delay="500"
+              data-sal-easing="ease"
+              fluid={image.fluid}
+              alt={image.description || ""}
+              className="about-img"
+            />
+          )}
           <article className="about-text">
             <Title title="About Me" />
             {aboutMe && (
